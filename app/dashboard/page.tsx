@@ -21,7 +21,7 @@ export default function DashboardPage() {
   const [today, setToday] = useState('')
 
   useEffect(() => {
-    // Fix hydration issue
+    // to reduce hydration issueee
     const formattedDate = new Date().toLocaleDateString('en-IN', {
       weekday: 'long',
       year: 'numeric',
@@ -86,6 +86,7 @@ export default function DashboardPage() {
     const user = userData.user
     if (!user) return
 
+    //if user won't add 'http:' 
     let formattedUrl = url
     if (!formattedUrl.startsWith('http')) {
       formattedUrl = `https://${formattedUrl}`
@@ -121,13 +122,13 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 p-8">
+    <div className="min-h-screen bg-linear-to-br from-indigo-100 via-purple-100 to-pink-100 p-8">
       <div className="mx-auto max-w-4xl">
 
         <div className="mb-10 flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold text-gray-800">
-              Welcome back, {userName.split(' ')[0]} 👋
+               Welcome back, {userName.split(' ')[0]} 👋 {/*fetched user name from their google account */}
             </h1>
             <p className="mt-2 text-gray-600">{today}</p>
             <p className="mt-1 text-sm text-gray-500">
@@ -137,16 +138,9 @@ export default function DashboardPage() {
 
           <div className="flex items-center gap-4">
             {userAvatar && (
-              <img
-                src={userAvatar}
-                alt="Profile"
-                className="h-12 w-12 rounded-full border-2 border-indigo-500 shadow-md"
-              />
+              <img src={userAvatar} alt="Profile"className="h-12 w-12 rounded-full border-2 border-indigo-500 shadow-md"/>
             )}
-            <button
-              onClick={logout}
-              className="rounded-lg bg-red-500 px-5 py-2 font-medium text-white transition hover:bg-red-600"
-            >
+            <button onClick={logout} className="rounded-lg bg-red-500 px-5 py-2 font-medium text-white transition hover:bg-red-600 hover:cursor-pointer">
               Logout
             </button>
           </div>
@@ -169,8 +163,7 @@ export default function DashboardPage() {
             <button
               onClick={addBookmark}
               disabled={!title || !url}
-              className="rounded-lg bg-indigo-600 px-6 py-3 text-white transition hover:scale-105 hover:bg-indigo-700 disabled:opacity-50"
-            >
+              className="rounded-lg bg-indigo-600 px-6 py-3 text-white transition hover:scale-105 hover:bg-indigo-800 disabled:opacity-50 hover:cursor-pointer">
               Add
             </button>
           </div>
@@ -191,15 +184,13 @@ export default function DashboardPage() {
                   href={bookmark.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-lg font-semibold text-indigo-600 hover:underline"
-                >
+                  className="text-lg font-semibold text-indigo-600 hover:underline">
                   {bookmark.title}
                 </a>
 
                 <button
                   onClick={() => deleteBookmark(bookmark.id)}
-                  className="text-sm text-red-500 hover:text-red-700"
-                >
+                  className="text-sm text-red-500 hover:text-red-700 hover:cursor-pointer">
                   Delete
                 </button>
               </div>
